@@ -10,6 +10,8 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Font
 from openpyxl.utils.exceptions import IllegalCharacterError
 
+from csv_errors import friendly_parse_error
+
 EXCEL_SUFFIXES = (".xlsx", ".xlsm")
 # 保存できるExcelは .xlsx だけ(.xlsm はマクロ付きの形式で、この形では作れない)。
 UNSUPPORTED_OUTPUT_SUFFIXES = (".xls", ".xlsm")
@@ -501,7 +503,7 @@ def main(argv=None):
         print(f"エラー：{input_file} にデータがありません。")
         return 1
     except ValueError as error:
-        print(f"エラー：{input_file} を読み込めませんでした。({error})")
+        print(f"エラー：{input_file} を読み込めませんでした。({friendly_parse_error(error)})")
         return 1
 
     row_count = len(data)

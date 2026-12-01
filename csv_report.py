@@ -16,6 +16,7 @@ from csv_history import (
     open_history,
     record_inspection,
 )
+from csv_errors import friendly_parse_error
 from csv_rules import RulesError, evaluate_rules, load_rules
 
 
@@ -241,7 +242,7 @@ def inspect_csv(input_file, output_file, rules=None, config_path=None):
     except pd.errors.EmptyDataError:
         return {"error": f"{input_file} にデータがありません。"}
     except (pd.errors.ParserError, ValueError) as error:
-        return {"error": f"{input_file} を読み込めませんでした。({str(error).strip()})"}
+        return {"error": f"{input_file} を読み込めませんでした。({friendly_parse_error(error)})"}
 
     # データの行が見出しより多くの列を持つと、pandasは先頭の列を行番号として読んでしまう。
     # 黙って列がずれたまま検査しないよう、壊れたCSVとして扱う。

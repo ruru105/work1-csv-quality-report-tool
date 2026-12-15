@@ -8,6 +8,14 @@ CSVファイルを自動検査し、データ品質の確認結果を見やす�
 
 CSVを整形する `csv_clean.py` も同梱しています(下の「CSVを整形する」を参照)。
 
+### 30秒でわかる作品1
+
+- こんな方に: CSV・Excelのデータを、毎回目で見てチェックしている方
+- できること: 欠損・重複・列の形式崩れを自動で見つけ、結果をExcelレポート1枚にまとめます
+- すぐ試す: `pip install -r requirements.txt` → `python csv_report.py`(同梱の `sample.csv` を検査し、`report.xlsx` を作成します)
+
+![Excelレポート出力例](report_example.png)
+
 ---
 
 ## 目次
